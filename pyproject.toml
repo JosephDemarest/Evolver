@@ -1,0 +1,67 @@
+[project]
+name = "evolver"
+version = "0.1.0"
+description = "An evolutionary loop that lets LLMs write faster code, with a two-tier verifier and hard per-backend cost caps."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Joseph Demarest" }]
+dependencies = [
+    "typer>=0.12",
+    "rich>=13.7",
+    "httpx>=0.27",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+# GPU / kernel tasks (PyTorch). Install with:  uv sync --extra gpu
+# CPU torch wheel works fine for the demo; a CUDA build is used automatically if present.
+gpu = ["torch>=2.2"]
+# Real LM-inference quality-gate tasks (e.g. lm_tiny_gpt2). Install with: uv sync --extra lm
+# The bundled lm_tiny_local demo needs only torch (the gpu extra); transformers is for HF models.
+lm = ["torch>=2.2", "transformers>=4.40"]
+crunch = [
+    "crunch-cli>=11.8.0",
+    "lightgbm>=4.6.0",
+    "pandas>=3.0.3",
+    "pyarrow>=24.0.0",
+    "scikit-learn>=1.9.0",
+    "statsmodels>=0.14.6",
+    "xgboost>=3.2.0",
+]
+# Shared-Postgres multi-host coordination (EVOLVER_DB_URL=postgresql://…). Install with:
+#   uv sync --extra postgres   — only the coordinator + cloud workers need it; SQLite needs nothing.
+postgres = ["psycopg[binary]>=3.1"]
+
+[project.urls]
+Repository = "https://github.com/JosephDemarest/Evolver"
+
+[project.scripts]
+evolver = "evolver.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evolver"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/evolver/db/schema.sql" = "evolver/db/schema.sql"
+"src/evolver/db/schema_pg.sql" = "evolver/db/schema_pg.sql"
+# Ship the default config inside the package, or an installed wheel would run on config.py's _FALLBACK.
+"config/default.toml" = "evolver/config/default.toml"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# E702 (multi-statement lines via `;`) is a deliberate compact style in the harness/store hot
+# paths — keep it. Everything else in the default E/F set is a real check (unused imports,
+# undefined names, empty f-strings, ...).
+ignore = ["E702"]

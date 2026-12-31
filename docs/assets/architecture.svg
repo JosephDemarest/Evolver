@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="'Segoe UI', Inter, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Evolver architecture">
+<defs><marker id="m9da7b3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9da7b3"/></marker><marker id="m3fb950" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#3fb950"/></marker><marker id="mf85149" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f85149"/></marker><marker id="m58a6ff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#58a6ff"/></marker></defs>
+<rect width="1600" height="900" rx="16" fill="#0d1117"/>
+<path d="M 1430 118 V 68 H 170 V 114" fill="none" stroke="#3fb950" stroke-width="2.5" marker-end="url(#m3fb950)"/>
+<rect x="575" y="52" width="450" height="32" fill="#0d1117"/>
+<text x="800" y="74" font-size="17" fill="#3fb950" font-weight="400" text-anchor="middle">best verified candidate becomes the next parent</text>
+<rect x="70" y="120" width="200" height="104" rx="12" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+<text x="170" y="165" font-size="22" fill="#f0f6fc" font-weight="650" text-anchor="middle">Propose</text>
+<text x="170" y="193" font-size="15" fill="#9da7b3" font-weight="400" text-anchor="middle">one hypothesis</text>
+<rect x="322" y="120" width="200" height="104" rx="12" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+<text x="422" y="165" font-size="22" fill="#f0f6fc" font-weight="650" text-anchor="middle">Build</text>
+<text x="422" y="193" font-size="15" fill="#9da7b3" font-weight="400" text-anchor="middle">one solution.py</text>
+<rect x="574" y="120" width="200" height="104" rx="12" fill="#161b22" stroke="#bc8cff" stroke-width="2"/>
+<text x="674" y="155" font-size="22" fill="#f0f6fc" font-weight="650" text-anchor="middle">Tier 1</text>
+<text x="674" y="181" font-size="15" fill="#9da7b3" font-weight="400" text-anchor="middle">seed 100 + gen</text>
+<text x="674" y="203" font-size="15" fill="#9da7b3" font-weight="400" text-anchor="middle">correct and faster?</text>
+<rect x="826" y="120" width="200" height="104" rx="12" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+<text x="926" y="155" font-size="22" fill="#f0f6fc" font-weight="650" text-anchor="middle">Critic, audit</text>
+<text x="926" y="181" font-size="15" fill="#9da7b3" font-weight="400" text-anchor="middle">advisory only</text>
+<text x="926" y="203" font-size="15" fill="#9da7b3" font-weight="400" text-anchor="middle">cannot accept or reject</text>
+<rect x="1078" y="120" width="200" height="104" rx="12" fill="#161b22" stroke="#bc8cff" stroke-width="2"/>
+<text x="1178" y="155" font-size="22" fill="#f0f6fc" font-weight="650" text-anchor="middle">Tier 2</text>
+<text x="1178" y="181" font-size="15" fill="#9da7b3" font-weight="400" text-anchor="middle">seed 9000 + 7 x gen</text>
+<text x="1178" y="203" font-size="15" fill="#9da7b3" font-weight="400" text-anchor="middle">still correct and faster?</text>
+<rect x="1330" y="120" width="200" height="104" rx="12" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+<text x="1430" y="155" font-size="22" fill="#f0f6fc" font-weight="650" text-anchor="middle">Archive</text>
+<text x="1430" y="181" font-size="15" fill="#9da7b3" font-weight="400" text-anchor="middle">scores and lineage</text>
+<text x="1430" y="203" font-size="15" fill="#9da7b3" font-weight="400" text-anchor="middle">commit if it is the best</text>
+<path d="M 270 172 H 318" fill="none" stroke="#9da7b3" stroke-width="2.5" marker-end="url(#m9da7b3)"/>
+<path d="M 522 172 H 570" fill="none" stroke="#9da7b3" stroke-width="2.5" marker-end="url(#m9da7b3)"/>
+<path d="M 774 172 H 822" fill="none" stroke="#9da7b3" stroke-width="2.5" marker-end="url(#m9da7b3)"/>
+<path d="M 1026 172 H 1074" fill="none" stroke="#9da7b3" stroke-width="2.5" marker-end="url(#m9da7b3)"/>
+<path d="M 1278 172 H 1326" fill="none" stroke="#9da7b3" stroke-width="2.5" marker-end="url(#m9da7b3)"/>
+<rect x="574" y="276" width="704" height="46" rx="23" fill="#161b22" stroke="#f85149" stroke-width="2"/>
+<text x="926" y="305" font-size="16" fill="#f0f6fc" font-weight="400" text-anchor="middle">Rejected, with the reason stored: incorrect, tie_or_slower, quality_degraded ...</text>
+<path d="M 674 224 V 272" fill="none" stroke="#f85149" stroke-width="2.5" marker-end="url(#mf85149)"/>
+<path d="M 1178 224 V 272" fill="none" stroke="#f85149" stroke-width="2.5" marker-end="url(#mf85149)"/>
+<path d="M 170 224 V 366" fill="none" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#m58a6ff)"/>
+<path d="M 422 224 V 366" fill="none" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#m58a6ff)"/>
+<rect x="70" y="370" width="690" height="396" rx="12" fill="#12161c" stroke="#d29922" stroke-width="2"/>
+<text x="98" y="408" font-size="22" fill="#f0f6fc" font-weight="650" text-anchor="start">Cost governor</text>
+<text x="732" y="408" font-size="15" fill="#9da7b3" font-weight="400" text-anchor="end">every LLM call goes through here</text>
+<rect x="98" y="432" width="194" height="104" rx="12" fill="#161b22" stroke="#3d444d" stroke-width="2"/>
+<text x="195" y="464" font-size="18" fill="#f0f6fc" font-weight="650" text-anchor="middle">1  Reserve</text>
+<text x="195" y="490" font-size="14.5" fill="#9da7b3" font-weight="400" text-anchor="middle">spent + reserved + this</text>
+<text x="195" y="511" font-size="14.5" fill="#9da7b3" font-weight="400" text-anchor="middle">call must fit every cap</text>
+<path d="M 292 484 H 314" fill="none" stroke="#9da7b3" stroke-width="2.5" marker-end="url(#m9da7b3)"/>
+<rect x="318" y="432" width="194" height="104" rx="12" fill="#161b22" stroke="#3d444d" stroke-width="2"/>
+<text x="415" y="464" font-size="18" fill="#f0f6fc" font-weight="650" text-anchor="middle">2  Call</text>
+<text x="415" y="490" font-size="14.5" fill="#9da7b3" font-weight="400" text-anchor="middle">the backend you</text>
+<text x="415" y="511" font-size="14.5" fill="#9da7b3" font-weight="400" text-anchor="middle">enabled</text>
+<path d="M 512 484 H 534" fill="none" stroke="#9da7b3" stroke-width="2.5" marker-end="url(#m9da7b3)"/>
+<rect x="538" y="432" width="194" height="104" rx="12" fill="#161b22" stroke="#3d444d" stroke-width="2"/>
+<text x="635" y="464" font-size="18" fill="#f0f6fc" font-weight="650" text-anchor="middle">3  Settle</text>
+<text x="635" y="490" font-size="14.5" fill="#9da7b3" font-weight="400" text-anchor="middle">record the actual cost,</text>
+<text x="635" y="511" font-size="14.5" fill="#9da7b3" font-weight="400" text-anchor="middle">or refund on failure</text>
+<path d="M 195 536 V 566" fill="none" stroke="#f85149" stroke-width="2.5" marker-end="url(#mf85149)"/>
+<text x="195" y="588" font-size="15" fill="#f85149" font-weight="400" text-anchor="middle">over a cap: never sent</text>
+<text x="98" y="632" font-size="16" fill="#d29922" font-weight="650" text-anchor="start">Limits</text>
+<text x="98" y="657" font-size="16" fill="#f0f6fc" font-weight="400" text-anchor="start">USD cap and job cap per backend, global USD ceiling,</text>
+<text x="98" y="680" font-size="16" fill="#f0f6fc" font-weight="400" text-anchor="start">tokens and requests per minute, kill-switch</text>
+<text x="98" y="716" font-size="16" fill="#d29922" font-weight="650" text-anchor="start">Backends</text>
+<text x="98" y="741" font-size="16" fill="#f0f6fc" font-weight="400" text-anchor="start">offline stub, Ollama or vLLM, Claude Code, Codex, 14 API providers</text>
+<rect x="800" y="370" width="730" height="396" rx="12" fill="#12161c" stroke="#bc8cff" stroke-width="2"/>
+<text x="828" y="408" font-size="22" fill="#f0f6fc" font-weight="650" text-anchor="start">Inside each tier</text>
+<text x="1502" y="408" font-size="15" fill="#9da7b3" font-weight="400" text-anchor="end">two processes, one of them hostile</text>
+<rect x="828" y="432" width="250" height="226" rx="12" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+<text x="953" y="465" font-size="19" fill="#f0f6fc" font-weight="650" text-anchor="middle">Supervisor</text>
+<text x="953" y="488" font-size="15" fill="#3fb950" font-weight="400" text-anchor="middle">trusted</text>
+<text x="953" y="525" font-size="15.5" fill="#9da7b3" font-weight="400" text-anchor="middle">never loads candidate code</text>
+<text x="953" y="557" font-size="15.5" fill="#9da7b3" font-weight="400" text-anchor="middle">recomputes the references</text>
+<text x="953" y="589" font-size="15.5" fill="#9da7b3" font-weight="400" text-anchor="middle">checks every output</text>
+<text x="953" y="621" font-size="15.5" fill="#9da7b3" font-weight="400" text-anchor="middle">decides the verdict</text>
+<rect x="1252" y="432" width="250" height="226" rx="12" fill="#161b22" stroke="#f85149" stroke-width="2"/>
+<text x="1377" y="465" font-size="19" fill="#f0f6fc" font-weight="650" text-anchor="middle">Measure-child</text>
+<text x="1377" y="488" font-size="15" fill="#f85149" font-weight="400" text-anchor="middle">untrusted</text>
+<text x="1377" y="525" font-size="15.5" fill="#9da7b3" font-weight="400" text-anchor="middle">times parent and candidate</text>
+<text x="1377" y="557" font-size="15.5" fill="#9da7b3" font-weight="400" text-anchor="middle">paired, on one BLAS thread</text>
+<text x="1377" y="589" font-size="15.5" fill="#9da7b3" font-weight="400" text-anchor="middle">no API keys, hard timeout</text>
+<text x="1377" y="621" font-size="15.5" fill="#9da7b3" font-weight="400" text-anchor="middle">Docker: no network</text>
+<path d="M 1078 512 H 1248" fill="none" stroke="#9da7b3" stroke-width="2.5" marker-end="url(#m9da7b3)"/>
+<text x="1163" y="500" font-size="14.5" fill="#9da7b3" font-weight="400" text-anchor="middle">task, seed</text>
+<path d="M 1252 592 H 1082" fill="none" stroke="#9da7b3" stroke-width="2.5" marker-end="url(#m9da7b3)"/>
+<text x="1165" y="580" font-size="14.5" fill="#9da7b3" font-weight="400" text-anchor="middle">raw outputs, timings</text>
+<text x="828" y="700" font-size="16" fill="#bc8cff" font-weight="650" text-anchor="start">Faster means</text>
+<text x="942" y="700" font-size="16" fill="#f0f6fc" font-weight="400" text-anchor="start">beyond 3 standard errors, and bootstrap lower bound above 1.0x</text>
+<text x="828" y="741" font-size="16" fill="#d29922" font-weight="650" text-anchor="start">Known gap</text>
+<text x="924" y="741" font-size="16" fill="#f0f6fc" font-weight="400" text-anchor="start">the child generates its inputs, so a candidate can see the seed</text>
+<rect x="70" y="800" width="1460" height="56" rx="12" fill="#161b22" stroke="#3d444d" stroke-width="2"/>
+<text x="800" y="835" font-size="17" fill="#f0f6fc" font-weight="400" text-anchor="middle">SQLite, or Postgres across machines:  work queue,  candidates,  scores,  cost ledger,  message board</text>
+</svg>

@@ -1,0 +1,54 @@
+# Example local override for Evolver — copy to ./evolver.toml and edit.
+#
+#   cp evolver.example.toml evolver.toml      # (Windows: copy evolver.example.toml evolver.toml)
+#   #  put any API keys in ./.env by their key_env name — NEVER in this file
+#   uv run evolver init
+#
+# This file is deep-merged ON TOP of config/default.toml, so you only list what you change. The
+# conservative posture from default.toml holds unless you override it here: paid backends stay
+# DISABLED until you explicitly enable them, and the USD cap stays low. evolver.toml itself is
+# gitignored (it's your personal fleet); this example is the tracked, shareable template.
+
+[globals]
+# kill_switch / global_cap_usd / active_backend_lock are runtime-mutable via the CLI after init
+# (e.g. `evolver kill`); the values here are only the initial seed. compute_cap and
+# diversity_window are static config — editing them here and re-running takes effect.
+global_cap_usd = 2.0       # hard ceiling across ALL paid backends (per-backend caps bound each)
+compute_cap = 4            # max concurrent in-flight jobs (host-protection limit)
+diversity_window = 10      # recent hypotheses the proposer must not repeat
+
+[swarm]
+# A roster runs a heterogeneous mix of backends in ONE loop: "backend:persona*count". Start with the free/offline backends; add paid lanes once their keys are in .env.
+agents = "stub*2,local*2"
+role_split = false         # true: proposer/builder/verifier drawn from distinct backends
+cross_check = true         # a 3rd backend audits accepted candidates for reward-hacking (defense-in-depth; advisory)
+repair_attempts = 0        # crunch_model: >0 lets ONE fixer call repair a crashed/defective
+                           # candidate (error fed back into the prompt) before it is rejected —
+                           # cheap and high-yield on LLM-written model code; default off
+pitfalls = true            # crunch_model: inject the recent rejection Pareto into the builder
+                           # prompt ("KNOWN PITFALLS") so the fleet stops repeating failures
+critic = "on"              # advisory critic: "off" or "free" (route to a zero-cost backend) saves
+                           # a paid call per passing candidate and never changes accept/reject
+screen_moons = 0           # crunch_model: e.g. 8 runs a cheap N-moon correctness pre-screen so
+                           # broken candidates die before the full compare (never culls a winner)
+
+# If real crunch gains keep getting rejected as ties, hold out more moons (a larger local subsample)
+# rather than lowering tie_sigma_mult or min_corr_gain: a looser band accepts noise.
+
+# --- free / offline backends (safe to enable) ---
+[backends.stub]
+enabled = true             # deterministic offline backend; zero cost; runs the demo
+
+[backends.local]
+enabled = true             # Ollama / vLLM; free; skipped automatically if not running
+base_url = "http://localhost:11434"
+model = "qwen2.5-coder:7b"
+
+# --- paid / API backends: enable explicitly, set the key in .env, keep a USD cap ---
+# Uncomment + enable once OPENROUTER_API_KEY is in .env. See config/default.toml and
+# docs/PROVIDERS.md for every supported provider and field (price_in/out, tpm/rpm, ...).
+#
+# [backends.openrouter]
+# enabled = true
+# cap_usd = 5.0            # hard per-backend ceiling, in USD
+# model = "deepseek/deepseek-chat"

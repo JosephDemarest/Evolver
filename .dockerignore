@@ -1,0 +1,6 @@
+# The sandbox image COPYs only pyproject.toml + uv.lock (it pins the scientific runtime from the
+# lock; the evolver package and candidate code are mounted read-only at runtime). Ship nothing else
+# to the daemon, so `docker build` stays fast and the layer cache isn't busted by unrelated edits.
+*
+!pyproject.toml
+!uv.lock

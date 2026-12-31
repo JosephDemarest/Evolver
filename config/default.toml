@@ -1,0 +1,227 @@
+# Evolver default config. Copy to ./evolver.toml to override per-project.
+# Anything that costs money or subscription quota is disabled until you enable it.
+
+[globals]
+kill_switch = "off"
+global_cap_usd = 2.0      # hard ceiling across ALL backends; loop refuses to spend past it
+compute_cap = 2           # max concurrent in-flight jobs (cooperation-forcing limit)
+active_backend_lock = ""  # if set (e.g. "stub"), ALL roles use only this backend
+diversity_window = 10     # how many recent hypotheses the proposer must not repeat
+
+# --- sandbox: how untrusted, LLM-generated candidate code is executed ---
+# "docker" (default) runs every benchmark inside a hardened container (--network none, dropped
+# caps, read-only rootfs, memory/pid caps); requires the image (`docker build -t evolver-sandbox .`).
+# "subprocess" runs candidates with only env-stripping + a memory cap + kill-on-timeout — NO
+# filesystem/network isolation; use ONLY for trusted code (tests, the offline `stub` demo).
+# The EVOLVER_SANDBOX env var overrides this; EVOLVER_SANDBOX_IMAGE / _MEM / _GPUS / _USER tune it.
+[sandbox]
+isolation = "docker"
+
+# --- swarm: a heterogeneous roster of agents across backends ---
+# A roster lets you run any combination of backends in ONE loop — some agents
+# local, some on one API, some on another. Declare it here for repeatable runs,
+# or pass ad-hoc with `evolver run --agents "local*3,azure_gpt54*2,deepseek*1"`.
+# Optional per-agent persona: "local:aggressive*2,azure_gpt54:conservative*1".
+[swarm]
+agents = ""               # e.g. "stub*2,local*2"; empty = no roster (use --backend)
+role_split = false        # true: proposer/builder/verifier drawn from distinct backends
+cross_check = true        # a 3rd backend audits accepted candidates for reward-hacking (defense-in-depth; advisory)
+repair_attempts = 0       # crunch_model only: >0 lets ONE builder-role fixer call repair a
+                          # tier-1 candidate-side failure (crash / defective predictions)
+                          # before the reject stands (values >1 reserved; still one attempt)
+pitfalls = true           # crunch_model only: inject recent rejection signatures into the
+                          # builder prompt ("KNOWN PITFALLS") so the fleet stops repeating them
+critic = "on"             # advisory-critic routing: "on" (normal) | "free" (route to a zero-cost
+                          # backend, else skip) | "off" (skip). Non-binding, so off/free never
+                          # change an accept/reject -- they just save a paid LLM call per generation
+screen_moons = 0          # crunch_model only: >0 runs a cheap N-moon correctness pre-screen before
+                          # the full paired compare, so broken/defective candidates die without
+                          # training the champion (e.g. 8). 0 = off. Never culls a valid candidate
+
+# --- free / offline backends (enabled) ---
+[backends.stub]
+enabled = true            # deterministic offline backend; zero cost; runs the demo
+cap_jobs = 100000
+
+[backends.local]
+enabled = true            # Ollama / vLLM; free; skipped automatically if not running
+mode = "ollama"
+base_url = "http://localhost:11434"
+model = "qwen2.5-coder:7b"
+
+# --- quota-metered backends (disabled, job-capped): they burn a real subscription quota ---
+[backends.agy]
+enabled = false           # any CLI behind a delegate script (src/evolver/backends/delegate.py)
+cap_jobs = 40
+
+[backends.codex]
+enabled = false           # Codex CLI (read-only)
+cap_jobs = 40
+
+# --- premium / write-capable backend (DISABLED by default) ---
+[backends.claude_code]
+enabled = false           # OFF so it never silently spends Claude Code credits
+cap_usd = 1.0
+model = "sonnet"
+
+# ===========================================================================
+# API PROVIDERS — bring any API you choose. All DISABLED by default and capped
+# in USD. Keys come from ENV VARS (never stored here). See docs/PROVIDERS.md.
+# Enable with:  evolver backend enable <name> --cap-usd <X>
+#
+# Optional per-backend RATE LIMIT: tpm (tokens/min) + rpm (requests/min). Set
+# them to match your provider quota (with headroom) so a fleet of --workers
+# never trips 429s. The limit is enforced by a shared token bucket across all
+# workers/processes; omit for unlimited.
+# ===========================================================================
+
+# --- Azure AI Foundry ---
+# `model` is the DEPLOYMENT name. The v1 surface is OpenAI-compatible but takes an api-key header
+# rather than Bearer. Prices are examples: set them to your rates, or the USD cap means nothing. Set
+# tpm/rpm to your deployment quota.
+
+[backends.azure_gpt54]            # large model: builder
+kind = "openai_compat"
+enabled = false
+base_url = "https://YOUR-RESOURCE.services.ai.azure.com/openai/v1"
+auth_style = "api-key"
+model = "gpt-5.4"
+key_env = "AZURE_OPENAI_API_KEY"
+price_in = 0.00125
+price_out = 0.01
+cap_usd = 25.0
+tpm = 80000
+rpm = 480
+
+[backends.azure_gpt54_mini]       # small model: proposer / critic
+kind = "openai_compat"
+enabled = false
+base_url = "https://YOUR-RESOURCE.services.ai.azure.com/openai/v1"
+auth_style = "api-key"
+model = "gpt-5.4-mini"
+key_env = "AZURE_OPENAI_API_KEY"
+price_in = 0.0004
+price_out = 0.0016
+cap_usd = 10.0
+tpm = 80000
+rpm = 480
+
+# --- OpenAI API ---
+[backends.openai]
+kind = "openai_compat"
+enabled = false
+base_url = "https://api.openai.com/v1"
+model = "gpt-5.1"
+key_env = "OPENAI_API_KEY"
+# price_in/price_out unset: `evolver backend enable` refuses until they are set, because a zero price
+# would make cap_usd inert.
+cap_usd = 20.0
+
+# --- OpenRouter (one key, hundreds of models) ---
+[backends.openrouter]
+kind = "openai_compat"
+enabled = false
+base_url = "https://openrouter.ai/api/v1"
+model = "deepseek/deepseek-chat"
+key_env = "OPENROUTER_API_KEY"
+# price_in/price_out unset; see openai above.
+referer = "https://github.com/JosephDemarest/Evolver"
+title = "Evolver"
+cap_usd = 10.0
+
+# --- DeepSeek API ---
+[backends.deepseek]
+kind = "openai_compat"
+enabled = false
+base_url = "https://api.deepseek.com/v1"
+model = "deepseek-chat"
+key_env = "DEEPSEEK_API_KEY"
+price_in = 0.00027
+price_out = 0.0011
+cap_usd = 10.0
+
+# --- Claude API (Anthropic) — native Messages API ---
+[backends.claude_api]
+kind = "anthropic"
+enabled = false
+base_url = "https://api.anthropic.com"
+model = "claude-opus-4-8"   # or claude-sonnet-4-6 ($3/$15), claude-haiku-4-5 ($1/$5)
+key_env = "ANTHROPIC_API_KEY"
+price_in = 0.005
+price_out = 0.025
+cap_usd = 20.0
+
+# --- more OpenAI-compatible providers (set the env var, then `evolver ping`) ---
+# `model` ids drift — set each to a current id from the provider. price_in/out in $/1k.
+
+[backends.gemini]            # Google Gemini via its OpenAI-compatible endpoint
+kind = "openai_compat"
+enabled = false
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
+model = "gemini-2.5-pro"
+key_env = "GEMINI_API_KEY"
+cap_usd = 10.0
+
+[backends.groq]              # very fast inference
+kind = "openai_compat"
+enabled = false
+base_url = "https://api.groq.com/openai/v1"
+model = "llama-3.3-70b-versatile"
+key_env = "GROQ_API_KEY"
+cap_usd = 5.0
+
+[backends.together]
+kind = "openai_compat"
+enabled = false
+base_url = "https://api.together.xyz/v1"
+model = "meta-llama/Llama-3.3-70B-Instruct-Turbo"
+key_env = "TOGETHER_API_KEY"
+cap_usd = 5.0
+
+[backends.fireworks]
+kind = "openai_compat"
+enabled = false
+base_url = "https://api.fireworks.ai/inference/v1"
+model = "accounts/fireworks/models/llama-v3p3-70b-instruct"
+key_env = "FIREWORKS_API_KEY"
+cap_usd = 5.0
+
+[backends.mistral]
+kind = "openai_compat"
+enabled = false
+base_url = "https://api.mistral.ai/v1"
+model = "mistral-large-latest"
+key_env = "MISTRAL_API_KEY"
+cap_usd = 5.0
+
+[backends.xai]               # Grok
+kind = "openai_compat"
+enabled = false
+base_url = "https://api.x.ai/v1"
+model = "grok-3"
+key_env = "XAI_API_KEY"
+cap_usd = 5.0
+
+[backends.perplexity]
+kind = "openai_compat"
+enabled = false
+base_url = "https://api.perplexity.ai"
+model = "sonar"
+key_env = "PERPLEXITY_API_KEY"
+cap_usd = 5.0
+
+[backends.deepinfra]
+kind = "openai_compat"
+enabled = false
+base_url = "https://api.deepinfra.com/v1/openai"
+model = "meta-llama/Llama-3.3-70B-Instruct"
+key_env = "DEEPINFRA_API_KEY"
+cap_usd = 5.0
+
+[backends.cohere]            # via Cohere's OpenAI-compatibility endpoint
+kind = "openai_compat"
+enabled = false
+base_url = "https://api.cohere.ai/compatibility/v1"
+model = "command-r-plus"
+key_env = "COHERE_API_KEY"
+cap_usd = 5.0
